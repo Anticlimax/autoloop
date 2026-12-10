@@ -67,4 +67,8 @@ vp run --filter t3 build:bundle
 
 有任务卡住、验收结果和预期不同，或者有想让 AutoLoop 接手的开发流程？欢迎在 [GitHub Issues](https://github.com/Anticlimax/autoloop/issues) 留下最小示例、期望结果和实际结果。
 
+## 许可证
+
+AutoLoop 自有代码采用 [MIT 许可证](LICENSE)。
+
 AutoLoop 工作台是独立项目，与 T3 Tools 无隶属或背书关系。上游材料附有 [T3 Code 许可证](workbench/LICENSE) 和[商标说明](workbench/TRADEMARK.md)。

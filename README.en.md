@@ -67,4 +67,8 @@ vp run --filter t3 build:bundle
 
 If a task gets stuck, an acceptance result surprises you, or you have a workflow you'd like AutoLoop to handle, share a small example with the expected and actual outcomes in [GitHub Issues](https://github.com/Anticlimax/autoloop/issues).
 
+## License
+
+AutoLoop’s own code is available under the [MIT License](LICENSE).
+
 The AutoLoop workbench is an independent project and is not affiliated with or endorsed by T3 Tools. Upstream materials carry the [T3 Code license](workbench/LICENSE) and [trademark notice](workbench/TRADEMARK.md).
