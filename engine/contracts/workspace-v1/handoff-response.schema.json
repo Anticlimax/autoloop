@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "handoff response",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accepted": {
+          "const": true
+        },
+        "candidate": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+        }
+      },
+      "required": [
+        "status",
+        "accepted",
+        "candidate"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "unavailable"
+        },
+        "candidate": {
+          "type": "null"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "diagnostic": {
+          "const": "stale_epoch"
+        }
+      },
+      "required": [
+        "status",
+        "candidate",
+        "reason"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "unavailable"
+        },
+        "diagnostic": {
+          "enum": [
+            "workbench_owner_unconfigured",
+            "workbench_identity_required",
+            "workbench_environment_mismatch"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "diagnostic"
+      ]
+    }
+  ]
+}

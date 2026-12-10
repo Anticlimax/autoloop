@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "poll response",
+  "type": "object",
+  "properties": {
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "minLength": 1
+          },
+          "thread": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attempt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fencing_epoch": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "run": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phase": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "base": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resume_worktree": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^/[^\\u0000]*$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "check_worktree": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^/[^\\u0000]*$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fallback": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "root": {
+            "type": "string",
+            "pattern": "^/[^\\u0000]*$"
+          },
+          "profile": {
+            "anyOf": [
+              { "type": "string", "minLength": 1 },
+              { "type": "object" }
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "mode": {
+            "enum": [
+              "implementation",
+              "import",
+              "regression"
+            ]
+          },
+          "sources": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+            }
+          },
+          "acceptance": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "business_request": {"type": "string", "minLength": 1},
+          "business_answer": {
+            "type": "object",
+            "required": ["gate", "value", "source"],
+            "properties": {
+              "gate": {"type": "string", "minLength": 1},
+              "value": {"type": "string", "minLength": 1},
+              "source": {
+                "type": "object",
+                "required": ["request", "question_id", "run"],
+                "properties": {
+                  "request": {"type": "string", "minLength": 1},
+                  "question_id": {"type": "string", "minLength": 1},
+                  "run": {"type": "string", "minLength": 1}
+                }
+              }
+            }
+          },
+          "delivery_deadline_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "request": {
+            "type": "string"
+          },
+          "analysis": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "task",
+          "thread",
+          "attempt",
+          "status",
+          "run",
+          "phase",
+          "base",
+          "resume_worktree",
+          "check_worktree",
+          "fallback",
+          "root",
+          "profile",
+          "title",
+          "observations",
+          "mode",
+          "sources",
+          "acceptance",
+          "request",
+          "analysis"
+        ]
+      }
+    },
+    "diagnostic": {
+      "enum": [
+        "workbench_owner_unconfigured",
+        "workbench_identity_required",
+        "workbench_environment_mismatch",
+        "project_projection_missing"
+      ]
+    }
+  },
+  "required": [
+    "jobs"
+  ]
+}

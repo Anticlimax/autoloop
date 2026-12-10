@@ -1,0 +1,36 @@
+[
+  {
+    "jobs": [
+      {
+        "thread": "thread-17",
+        "run": null,
+        "task": "task-42",
+        "attempt": "attempt-17",
+        "fencing_epoch": 1,
+        "status": "starting",
+        "phase": null,
+        "base": "0123456789abcdef0123456789abcdef01234567",
+        "resume_worktree": null,
+        "check_worktree": null,
+        "fallback": null,
+        "root": "/workspaces/sample",
+        "profile": "workspace:account/codex",
+        "title": "Update task view",
+        "observations": [],
+        "mode": "implementation",
+        "sources": {},
+        "acceptance": [],
+        "delivery_deadline_at": "2026-12-08T16:00:00Z",
+        "request": "Update the task view.",
+        "analysis": false
+      }
+    ]
+  },
+  {
+    "jobs": []
+  },
+  {
+    "jobs": [],
+    "diagnostic": "workbench_identity_required"
+  }
+]

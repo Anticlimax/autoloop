@@ -1,0 +1,11 @@
+/local-notes/
+/private/
+/engine/docs/
+/workbench/local-notes/
+.env
+.env.local
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store
+/.build/

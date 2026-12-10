@@ -1,0 +1,65 @@
+[
+  {
+    "thread": "thread-17",
+    "run": "run-17",
+    "task": "task-42",
+    "attempt": "attempt-17",
+    "status": "running",
+    "fencing_epoch": 1,
+    "actual_profile": {"provider": "codex", "model": "example-model", "effort": "high"},
+    "worktree": "/workspaces/sample/task-42"
+  },
+  {
+    "task": "task-42",
+    "thread": "thread-17",
+    "attempt": "attempt-17",
+    "status": "failed",
+    "reason": "Agent refused launch"
+  },
+  {
+    "thread": "thread-17",
+    "run": "run-17",
+    "task": "task-42",
+    "attempt": "attempt-17",
+    "status": "review",
+    "delivery": {
+      "worktree": "/workspaces/sample/task-42",
+      "message": {
+        "id": "message-17",
+        "preview": "Change complete."
+      }
+    }
+  },
+  {
+    "attempt": "attempt-17",
+    "status": "unavailable",
+    "issue": "run_projection_missing"
+  },
+  {
+    "task": "task-42",
+    "thread": "thread-17",
+    "attempt": "attempt-17",
+    "run": "run-17",
+    "fencing_epoch": 1,
+    "status": "waiting",
+    "business_question": {
+      "request": "request-42",
+      "question_id": "pricing",
+      "choice": {
+        "question": "Which pricing basis applies?",
+        "impact": "Changes the freight amount on the receipt",
+        "options": [{"value": "tonne", "label": "Per tonne"}, {"value": "order", "label": "Per order"}],
+        "recommended": "tonne"
+      }
+    }
+  },
+  {
+    "task": "task-42",
+    "thread": "thread-17",
+    "attempt": "attempt-17",
+    "run": "run-17",
+    "fencing_epoch": 1,
+    "status": "running",
+    "business_response": {"request": "request-42", "value": "order"}
+  }
+]

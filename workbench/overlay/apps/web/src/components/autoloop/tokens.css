@@ -1,0 +1,185 @@
+@scope (.autoloop-shell) {
+  :scope {
+    color-scheme: light;
+
+    /* —— 背景层级（由外到内 4 层） —— */
+    --bg-app: #fafafb; /* 画布 */
+    --bg-surface: #ffffff; /* 卡片面、浮层 */
+    --bg-subtle: #f3f3f5; /* 卡内分区、引用块、输入框底 */
+    --bg-hover: #ececef; /* 行悬停 */
+    --bg-active: #e6e6ea; /* 行按下 / 选中 */
+    --bg-overlay: rgba(255, 255, 255, 0.86); /* 吸顶条毛玻璃底 */
+
+    /* —— 边界 —— */
+    --border-hairline: rgba(0, 0, 0, 0.07); /* 1px 发丝线，全站主力 */
+    --border-strong: rgba(0, 0, 0, 0.12); /* 悬停 / 选中 / 看板列头下缘 */
+    --border-focus: #5b5bd6;
+
+    /* —— 文字 —— */
+    --text-primary: #17171a;
+    --text-secondary: #55555e;
+    --text-tertiary: #8a8a94;
+    --text-disabled: #b4b4bc;
+    --text-on-accent: #ffffff;
+
+    /* —— 强调色（唯一品牌色：靛蓝） —— */
+    --accent: #5b5bd6;
+    --accent-hover: #4f4fc4;
+    --accent-press: #4444b0;
+    --accent-subtle: #eeeefb; /* 推荐项底纹、选中行底 */
+    --accent-border: #cfcff5;
+
+    /* —— 语义状态色（文字 / 圆点 / 浅底三件套） —— */
+    --info: #3e63dd;
+    --info-dot: #3e63dd;
+    --info-subtle: #eaf0ff; /* 进行中 */
+    --success: #17915a;
+    --success-dot: #1fa968;
+    --success-subtle: #e6f6ee; /* 已完成 / 健康 */
+    --warning: #b25e09;
+    --warning-dot: #f5a524;
+    --warning-subtle: #fdf3e2; /* 待我拍板 / 需关注 */
+    --review: #7c5cff;
+    --review-dot: #7c5cff;
+    --review-subtle: #f1edff; /* 待验收 */
+    --danger: #d1342f;
+    --danger-dot: #e5484d;
+    --danger-subtle: #fdecec; /* 卡住 / 失败 */
+    --neutral-dot: #a1a1aa; /* 待启动 / 暂停 */
+
+    /* 分层靠发丝线，不靠投影 */
+    --shadow-card: none;
+    --shadow-elevated: none;
+    --shadow-popover: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 12px 28px -16px rgba(0, 0, 0, 0.1);
+  }
+  :scope[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-app: #0b0c0e;
+    --bg-surface: #141518;
+    --bg-subtle: #1a1b1e;
+    --bg-hover: #222328;
+    --bg-active: #2a2b30;
+    --bg-overlay: rgba(11, 12, 14, 0.86);
+
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --border-focus: #8b8bf5;
+
+    --text-primary: #ededf0;
+    --text-secondary: #a0a0ab;
+    --text-tertiary: #6c6c77;
+    --text-disabled: #4a4a53;
+    --text-on-accent: #ffffff;
+
+    --accent: #6e6ee8;
+    --accent-hover: #8080f0;
+    --accent-press: #5b5bd6;
+    --accent-subtle: #1c1c33;
+    --accent-border: #34345c;
+
+    --info: #6e8bff;
+    --info-dot: #6e8bff;
+    --info-subtle: #171c30;
+    --success: #3dd68c;
+    --success-dot: #3dd68c;
+    --success-subtle: #12231b;
+    --warning: #f5a524;
+    --warning-dot: #f5a524;
+    --warning-subtle: #2a2010;
+    --review: #a78bff;
+    --review-dot: #a78bff;
+    --review-subtle: #1e1a33;
+    --danger: #f06a63;
+    --danger-dot: #f06a63;
+    --danger-subtle: #2b1616;
+    --neutral-dot: #5a5a64;
+
+    /* 深色只靠 1px 发丝线分层 */
+    --shadow-card: none;
+    --shadow-elevated: none;
+    --shadow-popover: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  :scope {
+    --font-sans:
+      -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "HarmonyOS Sans SC",
+      "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+    /* 字号 / 行高 / 字重 / 字距 —— 每级只允许这一组组合 */
+    --fs-display: 20px;
+    --lh-display: 28px; /* 600, -0.015em  页面大标题（仅空态/大空屏） */
+    --fs-title: 16px;
+    --lh-title: 24px; /* 600, -0.01em   页面标题 / 决策卡标题 */
+    --fs-card: 15px;
+    --lh-card: 22px; /* 600, -0.005em  项目卡标题 */
+    --fs-body: 14px;
+    --lh-body: 22px; /* 400            正文 / 决策摘要 */
+    --fs-body-md: 14px;
+    --lh-body-md: 22px; /* 500            正文强调 / 按钮文字 */
+    --fs-compact: 13px;
+    --lh-compact: 20px; /* 400 / 500      看板卡、列表次要信息 */
+    --fs-caption: 12px;
+    --lh-caption: 18px; /* 500            元信息、chip、时间 */
+    --fs-micro: 11px;
+    --lh-micro: 16px; /* 500, 0.04em    字段标签、角标 */
+    --fs-metric: 28px;
+    --lh-metric: 32px; /* 600, -0.02em   KPI 数字 */
+
+    --tracking-tight: -0.015em;
+    --tracking-snug: -0.01em;
+    --tracking-label: 0.04em;
+  }
+  :scope {
+    /* 圆角：越小越「工具感」 */
+    --radius-xs: 4px; /* 进度条、分段条 */
+    --radius-sm: 6px; /* chip、kbd、标签 */
+    --radius-md: 8px; /* 按钮、输入框、看板任务卡 */
+    --radius-lg: 12px; /* 决策卡、项目卡、KPI 卡 */
+    --radius-pill: 999px; /* 状态胶囊、开关 */
+
+    /* 间距：4px 基准 */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 28px;
+    --space-8: 32px;
+
+    /* 结构尺寸 */
+    --sidebar-w: 0px; /* 工作区不再内嵌侧栏 */
+    --rail-w: 0px;
+    --workspace-bar-h: 48px; /* 顶部工作区导航 */
+    --header-h: 52px; /* 页面头（桌面与移动同高） */
+    --tabbar-h: 56px; /* 移动底部导航（另加 safe-area） */
+    --content-max: 1080px; /* 主内容最大宽度 */
+    --gutter: 32px; /* 桌面主内容左右留白 */
+    --gutter-mobile: 16px;
+    --decision-max: 720px; /* 决策卡最大宽度（单列阅读宽度） */
+    --kanban-col-min: 188px;
+    --kanban-gap: 12px;
+    --card-pad: 16px; /* 卡片内边距（决策卡左右 20px） */
+
+    /* 层级 */
+    --z-header: 20;
+    --z-tabbar: 30;
+    --z-toast: 40;
+    --z-popover: 50;
+
+    /* 动效 */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-fast: 120ms; /* 悬停、按下、颜色变化 */
+    --dur-base: 180ms; /* 展开、折叠、位移 */
+    --dur-slow: 320ms; /* 卡片离场、骨架淡出 */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :scope {
+      --dur-fast: 0ms;
+      --dur-base: 0ms;
+      --dur-slow: 0ms;
+    }
+  }
+}

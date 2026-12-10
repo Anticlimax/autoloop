@@ -1,0 +1,59 @@
+:root:not([data-autoloop-fullscreen]) {
+  --workspace-controls-left: var(--autoloop-controls-inset);
+}
+
+:is(
+  [data-slot="sidebar-inner"] > div > :first-child,
+  [data-chat-header],
+  .autoloop-shell .workspace-bar
+) {
+  -webkit-app-region: drag;
+}
+
+:is(
+    [data-slot="sidebar-inner"] > div > :first-child,
+    [data-chat-header],
+    .autoloop-shell .workspace-bar
+  )
+  > * {
+  -webkit-app-region: initial;
+}
+
+:is(
+    [data-slot="sidebar-inner"] > div > :first-child,
+    [data-chat-header],
+    .autoloop-shell .workspace-bar
+  )
+  :is(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    [role="button"],
+    [role="combobox"],
+    [contenteditable="true"]
+  ) {
+  -webkit-app-region: no-drag;
+}
+
+.autoloop-shell .workspace-bar {
+  height: var(--workspace-topbar-height);
+}
+
+:is(
+    [data-sidebar-state="collapsed"]:not([data-sidebar-drag-state="expanded"]),
+    [data-sidebar-drag-state="collapsed"]
+  )
+  .autoloop-shell
+  .workspace-bar {
+  padding-inline-start: var(--workspace-titlebar-content-left);
+}
+
+body:not(:has([data-slot="sidebar-wrapper"]))::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--workspace-topbar-height, 52px);
+  -webkit-app-region: drag;
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "thread": "thread-17",
+    "run": "run-17",
+    "worktree": "/workspaces/sample/task-42",
+    "summary": "Committed the change and passed the registered check."
+  }
+]

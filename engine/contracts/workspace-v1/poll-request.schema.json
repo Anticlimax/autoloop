@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "poll request",
+  "type": "object",
+  "properties": {
+    "project_roots": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^/[^\\u0000]*$"
+      }
+    }
+  },
+  "required": [
+    "project_roots"
+  ]
+}

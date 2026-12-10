@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "report response",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "const": "unavailable"
+          }
+        }
+      },
+      "required": [
+        "status"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "unavailable"
+        },
+        "diagnostic": {
+          "enum": [
+            "workbench_owner_unconfigured",
+            "workbench_identity_required",
+            "workbench_environment_mismatch",
+            "project_projection_missing",
+            "thread_projection_missing",
+            "run_projection_missing"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "diagnostic"
+      ]
+    }
+  ]
+}

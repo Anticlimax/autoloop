@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "continuation status query",
+  "type": "object",
+  "properties": {
+    "thread": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "thread",
+    "run"
+  ],
+  "additionalProperties": false
+}

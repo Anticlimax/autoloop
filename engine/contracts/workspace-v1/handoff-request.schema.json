@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "handoff request",
+  "type": "object",
+  "properties": {
+    "thread": {
+      "type": "string",
+      "pattern": "^[^\\u0000]*\\S[^\\u0000]*$"
+    },
+    "run": {
+      "type": "string",
+      "pattern": "^[^\\u0000]*\\S[^\\u0000]*$"
+    },
+    "fencing_epoch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    },
+    "worktree": {
+      "type": "string",
+      "pattern": "^/[^\\u0000]*$"
+    },
+    "summary": {
+      "type": "string",
+      "pattern": "^[^\\u0000]*\\S[^\\u0000]*$",
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "thread",
+    "run",
+    "worktree",
+    "summary"
+  ],
+  "additionalProperties": false
+}

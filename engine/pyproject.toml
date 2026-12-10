@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "autoloop-engine"
+version = "0.1.0"
+description = "AutoLoop Engine task and authorization ledger"
+requires-python = ">=3.12"
+dependencies = ["cryptography>=44", "mcp>=1,<2", "websockets>=15,<17"]
+
+[project.scripts]
+autoloop = "autoloop_engine.cli:main"
+autoloop-browser-check = "autoloop_engine.live_test.browser:main"
+autoloop-t3-release = "autoloop_engine.release.hosts.t3.t3_server:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["slow: real end-to-end or otherwise expensive verification"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

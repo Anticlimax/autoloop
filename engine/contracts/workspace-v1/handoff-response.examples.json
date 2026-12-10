@@ -1,0 +1,16 @@
+[
+  {
+    "status": "checking",
+    "accepted": true,
+    "candidate": "0123456789abcdef0123456789abcdef01234567"
+  },
+  {
+    "status": "unavailable",
+    "candidate": null,
+    "reason": "No passing check receipt for this candidate"
+  },
+  {
+    "status": "unavailable",
+    "diagnostic": "workbench_environment_mismatch"
+  }
+]

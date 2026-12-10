@@ -1,0 +1,12 @@
+[
+  {
+    "status": "running"
+  },
+  {
+    "status": "checking"
+  },
+  {
+    "status": "unavailable",
+    "diagnostic": "run_projection_missing"
+  }
+]

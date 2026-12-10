@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "report request",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "minLength": 1
+        },
+        "thread": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fencing_epoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "status": {
+          "enum": [
+            "running",
+            "waiting",
+            "stopped",
+            "review",
+            "failed"
+          ]
+        },
+        "run": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phase": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "worktree": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^/[^\\u0000]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "failure_kind": {
+          "type": "string"
+        },
+        "profile_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profile": {
+          "type": [
+            "string",
+            "object",
+            "null"
+          ]
+        },
+        "interruption": {
+          "enum": ["provider_exit", "host_restart"]
+        },
+        "selected_profile": {
+          "type": "object"
+        },
+        "actual_profile_source": {
+          "const": "provider_turn"
+        },
+        "actual_profile": {
+          "type": "object",
+          "properties": {
+            "provider": { "type": "string", "minLength": 1 },
+            "model": { "type": "string", "minLength": 1 },
+            "effort": { "type": "string", "minLength": 1 }
+          },
+          "required": ["model"],
+          "additionalProperties": false
+        },
+        "business_question": {
+          "type": "object",
+          "required": ["request", "question_id", "choice"],
+          "additionalProperties": false,
+          "properties": {
+            "request": {"type": "string", "minLength": 1, "maxLength": 1024},
+            "question_id": {"type": "string", "minLength": 1, "maxLength": 1024},
+            "choice": {
+              "type": "object",
+              "required": ["question", "impact", "options", "recommended"],
+              "additionalProperties": false,
+              "properties": {
+                "question": {"type": "string", "minLength": 1, "maxLength": 300},
+                "impact": {"type": "string", "minLength": 1, "maxLength": 500},
+                "recommended": {"type": "string", "minLength": 1, "maxLength": 150},
+                "options": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "required": ["value", "label"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "value": {"type": "string", "minLength": 1, "maxLength": 150},
+                      "label": {"type": "string", "minLength": 1, "maxLength": 150}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "business_response": {
+          "type": "object",
+          "required": ["request", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "request": {"type": "string", "minLength": 1, "maxLength": 1024},
+            "value": {"type": ["string", "null"], "minLength": 1, "maxLength": 150}
+          }
+        },
+        "delivery": {
+          "type": "object",
+          "properties": {
+            "worktree": {
+              "type": "string",
+              "pattern": "^/[^\\u0000]*$"
+            },
+            "message": {
+              "type": "object"
+            },
+            "commands": {
+              "type": "array"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "task",
+        "thread",
+        "attempt",
+        "status"
+      ],
+      "allOf": [
+        {
+          "if": {"required": ["business_question"]},
+          "then": {"required": ["run"], "properties": {
+            "status": {"const": "waiting"}, "run": {"type": "string", "minLength": 1}
+          }}
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "review"
+              }
+            },
+            "required": [
+              "delivery"
+            ]
+          },
+          "then": {
+            "required": [
+              "run"
+            ],
+            "properties": {
+              "run": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "unavailable"
+        },
+        "attempt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issue": {
+          "enum": [
+            "project_projection_missing",
+            "thread_projection_missing",
+            "run_projection_missing"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "attempt",
+        "issue"
+      ]
+    }
+  ]
+}
